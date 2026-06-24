@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <!-- MAIN CARD -->
+        <div class="card p-4 mb-4">
+            <h3 class="text-center mb-3 text-white">
+                <i class="bi bi-chat-quote text-primary"></i> Single Review Sentiment Analysis
+            </h3>
+
+            <form method="post">
+                {% csrf_token %}
+                <textarea name="text"
+                          class="form-control mb-3"
+                          rows="5"
+                          placeholder="Type or paste a product review here..."
+                          required></textarea>
+
+                <button class="btn btn-primary w-100">
+                    <i class="bi bi-search"></i> Analyze Sentiment
+                </button>
+            </form>
+        </div>
+
+        {% if result %}
+        <!-- RESULT SECTION -->
+        <div class="card p-4 text-center">
+            <h4 class="mb-3">Predicted Sentiment</h4>
+
+            <!-- BADGE -->
+            <span class="badge fs-3 px-4 py-2 mb-3
+                {% if result == 'Positive' %} bg-success
+                {% elif result == 'Negative' %} bg-danger
+                {% else %} bg-warning text-dark
+                {% endif %}">
+                {{ result }}
+            </span>
+
+            <!-- CHART -->
+            <div class="mt-4">
+                <canvas id="sentimentChart" height="120"></canvas>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+{% if result %}
+<script>
+    // Convert sentiment to numeric score
+    let sentimentScore = {
+        "Positive": 1,
+        "Neutral": 0,
+        "Negative": -1
+    }["{{ result }}"];
+
+    new Chart(document.getElementById("sentimentChart"), {
+        type: "bar",
+        data: {
+            labels: ["Sentiment Score"],
+            datasets: [{
+                label: "Sentiment Intensity",
+                data: [sentimentScore],
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: {
+                duration: 1500,
+                easing: "easeOutBounce"
+            },
+            scales: {
+                y: {
+                    min: -1,
+                    max: 1,
+                    ticks: {
+                        stepSize: 1,
+                        callback: function(value) {
+                            return value === 1 ? "Positive"
+                                 : value === 0 ? "Neutral"
+                                 : "Negative";
+                        }
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(ctx) {
+                            return "{{ result }} Sentiment";
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endif %}
+
+{% endblock %}

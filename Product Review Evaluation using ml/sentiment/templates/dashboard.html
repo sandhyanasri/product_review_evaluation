@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="text-center mb-5">
+    <h1 class="fw-bold">Sentiment Analysis Dashboard</h1>
+    <p class="text-light">Analyze product reviews using AI & Machine Learning</p>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white p-4 h-100">
+            <h3><i class="bi bi-chat-dots"></i> Single Review</h3>
+            <p>Analyze one product review instantly.</p>
+            <a href="/single/" class="btn btn-light mt-auto">Analyze Now</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-warning text-dark p-4 h-100">
+            <h3><i class="bi bi-upload"></i> Batch Upload</h3>
+            <p>Upload CSV files with thousands of reviews.</p>
+            <a href="/batch/" class="btn btn-dark mt-auto">Upload CSV</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-primary text-white p-4 h-100">
+            <h3><i class="bi bi-lightning-charge"></i> Real-Time</h3>
+            <p>Live sentiment prediction while typing.</p>
+            <a href="/realtime/" class="btn btn-light mt-auto">Try Live</a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

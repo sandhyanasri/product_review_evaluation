@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4 text-center">
+            <h3 class="mb-3 text-white">
+                 <i class="bi bi-lightning-charge text-primary"></i>
+                Real-Time Sentiment Analysis
+            </h3>
+
+            <textarea id="review"
+                      class="form-control mb-3"
+                      rows="4"
+                      placeholder="Start typing your review..."></textarea>
+
+            <div class="mt-3">
+                <h5>Predicted Sentiment</h5>
+                <span id="result" class="badge bg-secondary fs-4 px-4 py-2">
+                    Waiting...
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'js/realtime.js' %}"></script>
+
+{% endblock %}

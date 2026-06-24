@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-12">
+
+        <div class="card p-4 mb-4">
+            <h3 class="text-center mb-3 text-white">
+                 <i class="bi bi-bar-chart text-primary"></i> Batch Sentiment Analysis
+            </h3>
+               
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="file" name="file" class="form-control mb-3" required>
+                <button class="btn btn-success w-100">
+                    <i class="bi bi-upload"></i> Upload & Analyze
+                </button>
+            </form>
+        </div>
+
+        {% if chart_data %}
+        <!-- CHART SECTION -->
+        <div class="row mb-4">
+
+            <div class="col-md-6">
+                <div class="card p-4">
+                    <h5 class="text-center">Sentiment Distribution (Pie)</h5>
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card p-4">
+                    <h5 class="text-center">Sentiment Count (Bar)</h5>
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+        {% endif %}
+
+        {% if table %}
+        <div class="card p-4">
+            <h5 class="mb-3">Detailed Results</h5>
+            <div class="table-responsive">
+                {{ table|safe }}
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+{% if chart_data %}
+<script>
+const data = {
+    positive: {{ chart_data.positive }},
+    negative: {{ chart_data.negative }},
+    neutral: {{ chart_data.neutral }}
+};
+
+// Pie Chart
+new Chart(document.getElementById("pieChart"), {
+    type: 'pie',
+    data: {
+        labels: ['Positive', 'Negative', 'Neutral'],
+        datasets: [{
+            data: [data.positive, data.negative, data.neutral]
+        }]
+    }
+});
+
+// Bar Chart
+new Chart(document.getElementById("barChart"), {
+    type: 'bar',
+    data: {
+        labels: ['Positive', 'Negative', 'Neutral'],
+        datasets: [{
+            data: [data.positive, data.negative, data.neutral]
+        }]
+    }
+});
+</script>
+{% endif %}
+
+{% endblock %}
